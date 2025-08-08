@@ -327,9 +327,39 @@ function MethodPage({ currentHash }) {
             <h2>Approach</h2>
             {(data.steps || []).map((s, idx) => (
               <div key={idx} className="step">
-                <h3>{idx + 1}. {s.title}</h3>
+                <h3><span className="num-badge">{idx + 1}</span> {s.title}</h3>
                 <p>{s.body}</p>
                 {s.image && <img className="step-img" src={s.image} alt="illustration" />}
+                {s.resources && (
+                  <div className="resource-grid">
+                    {s.resources.map((r, i) => (
+                      <div key={i} className="resource">
+                        <div className="title">{r.title}</div>
+                        <div className="muted">{r.caption}</div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {s.table && (
+                  <table className="table">
+                    <thead>
+                      <tr>{s.table.headers.map((h,i)=>(<th key={i}>{h}</th>))}</tr>
+                    </thead>
+                    <tbody>
+                      {s.table.rows.map((row,i)=>(
+                        <tr key={i}>{row.map((cell,j)=>(<td key={j}>{cell}</td>))}</tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )}
+                {s.gallery && (
+                  <div className="gallery">
+                    {s.gallery.map((g, i)=>(<img key={i} src={g} alt="" />))}
+                  </div>
+                )}
+                {s.code && (
+                  <pre className="code"><code>{s.code}</code></pre>
+                )}
               </div>
             ))}
           </section>

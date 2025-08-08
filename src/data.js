@@ -104,10 +104,40 @@ window.METHOD_DETAILS = {
       { label: 'Difficulty', value: 'Low' },
     ],
     steps: [
-      { title: 'Define objectives', body: 'Clarify what we aim to achieve. Capture measurable outcomes and constraints.' },
-      { title: 'Map stakeholders', body: 'List participants, their needs and decision rights to ensure the right voices are present.' },
-      { title: 'Run activities', body: 'Use timeboxed canvases such as Hopes & Fears, Lightning Demos and Opportunity Mapping to explore the space.' },
-      { title: 'Synthesis', body: 'Cluster insights and converge on priorities. Agree ownership and next steps.' },
+      { 
+        title: 'Define objectives', 
+        body: 'Clarify what we aim to achieve. Capture measurable outcomes and constraints.',
+        resources: [
+          { title: 'Agenda template', caption: 'Google Doc' },
+          { title: 'Goal canvas', caption: 'Miro board' },
+          { title: 'Example deck', caption: 'Slides' },
+        ]
+      },
+      { 
+        title: 'Map stakeholders', 
+        body: 'List participants, their needs and decision rights to ensure the right voices are present.',
+        table: {
+          headers: ['Role', 'Need', 'Decision rights'],
+          rows: [
+            ['Sponsor', 'Clear outcomes', 'Budget approval'],
+            ['Product', 'User value', 'Backlog priority'],
+            ['Engineer', 'Feasible scope', 'Technical approach'],
+          ]
+        }
+      },
+      { 
+        title: 'Run activities', 
+        body: 'Use timeboxed canvases such as Hopes & Fears, Lightning Demos and Opportunity Mapping to explore the space.',
+        gallery: [
+          'https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1200&auto=format&fit=crop',
+          'https://images.unsplash.com/photo-1557804506-669a67965ba0?q=80&w=1200&auto=format&fit=crop'
+        ]
+      },
+      { 
+        title: 'Synthesis', 
+        body: 'Cluster insights and converge on priorities. Agree ownership and next steps.',
+        code: 'actions = insights\n  .filter(i => i.priority >= 3)\n  .map(i => `${i.owner}: ${i.nextStep}`)\n  .join("\n")'
+      },
     ],
     outputs: 'A concise summary of insights, agreed outcomes, and a prioritised actions list with owners and timelines.',
     tips: [
