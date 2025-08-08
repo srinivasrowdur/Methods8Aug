@@ -278,6 +278,7 @@ function MethodPage({ currentHash }) {
   const id = currentHash.replace('#/method/', '');
   const data = (window.METHOD_DETAILS && window.METHOD_DETAILS[id]) || window.METHOD_DETAILS?.m1 || {};
   const onBack = () => { window.history.back(); };
+  // No left contents navigator anymore; keep a simple, single-column flow
 
   return (
     <>
@@ -286,103 +287,59 @@ function MethodPage({ currentHash }) {
       </div>
 
       <div className="container">
-        <section className="panel method-hero">
-          <div className="eyebrow">Methodology</div>
-          <h1>{data.title}</h1>
-          <div className="tags" style={{ marginTop: 8 }}>
-            {(data.tags || []).map((t, idx) => <Tag key={`${t.label}-${idx}`} tone={t.tone}>{t.label}</Tag>)}
-          </div>
-          <p style={{ marginTop: 8 }}>{data.overview}</p>
-
-          <div className="meta-grid">
-            {(data.meta || []).map((m, i) => (
-              <div key={i} className="meta-card">
-                <div className="meta-title">{m.label}</div>
-                <div className="meta-value">{m.value}</div>
-              </div>
-            ))}
-          </div>
-        </section>
-      </div>
-
-      <div className="container method-layout">
-        <aside className="toc">
-          <div className="toc-title">Contents</div>
-          <ol>
-            <li><a href="#overview">Overview</a></li>
-            <li><a href="#approach">Approach</a></li>
-            <li><a href="#outputs">Outputs</a></li>
-            <li><a href="#tips">Pro tips</a></li>
-            <li><a href="#experts">PA experts</a></li>
-          </ol>
-        </aside>
-
         <main className="method-content">
-          <section id="overview" className="section">
-            <h2>Overview</h2>
-            <p>{data.longOverview}</p>
-          </section>
+          <section className="panel method-hero">
+            <div className="eyebrow">Methodology</div>
+            <h1>{data.title}</h1>
+            <div className="tags" style={{ marginTop: 8 }}>
+              {(data.tags || []).map((t, idx) => <Tag key={`${t.label}-${idx}`} tone={t.tone}>{t.label}</Tag>)}
+            </div>
+            <p style={{ marginTop: 8 }}>{data.overview}</p>
 
+            <div className="meta-grid">
+              {(data.meta || []).map((m, i) => (
+                <div key={i} className="meta-card">
+                  <div className="meta-title">{m.label}</div>
+                  <div className="meta-value">{m.value}</div>
+                </div>
+              ))}
+            </div>
+          </section>
           <section id="approach" className="section">
-            <h2>Approach</h2>
-            {(data.steps || []).map((s, idx) => (
-              <div key={idx} className="step">
-                <h3><span className="num-badge">{idx + 1}</span> {s.title}</h3>
-                <p>{s.body}</p>
-                {s.image && <img className="step-img" src={s.image} alt="illustration" />}
-                {s.resources && (
-                  <div className="resource-grid">
-                    {s.resources.map((r, i) => (
-                      <div key={i} className="resource">
-                        <div className="title">{r.title}</div>
-                        <div className="muted">{r.caption}</div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-                {s.table && (
-                  <table className="table">
-                    <thead>
-                      <tr>{s.table.headers.map((h,i)=>(<th key={i}>{h}</th>))}</tr>
-                    </thead>
-                    <tbody>
-                      {s.table.rows.map((row,i)=>(
-                        <tr key={i}>{row.map((cell,j)=>(<td key={j}>{cell}</td>))}</tr>
-                      ))}
-                    </tbody>
-                  </table>
-                )}
-                {s.gallery && (
-                  <div className="gallery">
-                    {s.gallery.map((g, i)=>(<img key={i} src={g} alt="" />))}
-                  </div>
-                )}
-                {s.code && (
-                  <pre className="code"><code>{s.code}</code></pre>
-                )}
-              </div>
-            ))}
+            <h2 className="grid-heading">Approach</h2>
+            <div className="vstack">
+              {(data.steps || []).map((s, idx) => (
+                <div key={idx} className="step" id={`step-${idx+1}`}>
+                  <h3><span className="num-badge">{idx + 1}</span> {s.title}</h3>
+                  {s.markdown ? (
+                    <div dangerouslySetInnerHTML={{ __html: marked.parse(s.markdown) }} />
+                  ) : null}
+                </div>
+              ))}
+            </div>
           </section>
 
           <section id="outputs" className="section">
-            <h2>Outputs</h2>
-            <div className="panel">
-              <p>{data.outputs}</p>
-              {data.outputImage && <img className="step-img" src={data.outputImage} alt="outputs" />}
+            <h2 className="grid-heading">Outputs</h2>
+            <div className="vstack">
+              <div className="block"><p>{data.outputs}</p></div>
+              {data.outputImage && <div className="block"><img className="step-img" src={data.outputImage} alt="outputs" /></div>}
             </div>
           </section>
 
           <section id="tips" className="section">
-            <h2>Pro tips</h2>
-            <div className="panel">
-              <ul className="tips">
-                {(data.tips || []).map((t, i) => <li key={i}>{t}</li>)}
-              </ul>
+            <h2 className="grid-heading">Pro tips</h2>
+            <div className="vstack">
+              <div className="block">
+                <ul className="tips">
+                  {(data.tips || []).map((t, i) => <li key={i}>{t}</li>)}
+                </ul>
+              </div>
             </div>
           </section>
 
           <section id="experts" className="section">
-            <h2>PA experts</h2>
+            <h2 className="grid-heading">PA experts</h2>
             <div className="experts">
               {(data.experts || []).map((e, i) => (
                 <div key={i} className="expert-card">

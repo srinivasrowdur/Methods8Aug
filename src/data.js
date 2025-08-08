@@ -98,6 +98,11 @@ window.METHOD_DETAILS = {
       'A collaborative session to align stakeholders on goals, users, constraints and success metrics, forming a shared understanding and direction.',
     longOverview:
       'Use this method to rapidly build shared context and prioritise opportunities. Through structured exercises you will surface assumptions, define key outcomes and identify next steps.',
+    outcomes: [
+      'Shared understanding of goals and constraints',
+      'Prioritised opportunity list',
+      'Agreed next steps and owners'
+    ],
     meta: [
       { label: 'Duration', value: '2–4 hours' },
       { label: 'Team', value: 'Facilitator + 4–10 attendees' },
@@ -106,37 +111,19 @@ window.METHOD_DETAILS = {
     steps: [
       { 
         title: 'Define objectives', 
-        body: 'Clarify what we aim to achieve. Capture measurable outcomes and constraints.',
-        resources: [
-          { title: 'Agenda template', caption: 'Google Doc' },
-          { title: 'Goal canvas', caption: 'Miro board' },
-          { title: 'Example deck', caption: 'Slides' },
-        ]
+        markdown: `**Goal**\n\nClarify what we aim to achieve. Capture measurable outcomes and constraints.\n\n- Timebox discussion\n- Use plain language\n- Agree success measures`,
       },
       { 
         title: 'Map stakeholders', 
-        body: 'List participants, their needs and decision rights to ensure the right voices are present.',
-        table: {
-          headers: ['Role', 'Need', 'Decision rights'],
-          rows: [
-            ['Sponsor', 'Clear outcomes', 'Budget approval'],
-            ['Product', 'User value', 'Backlog priority'],
-            ['Engineer', 'Feasible scope', 'Technical approach'],
-          ]
-        }
+        markdown: `List participants, their needs and decision rights to ensure the right voices are present.\n\n| Role | Need | Decision rights |\n|---|---|---|\n| Sponsor | Clear outcomes | Budget approval |\n| Product | User value | Backlog priority |\n| Engineer | Feasible scope | Technical approach |`,
       },
       { 
         title: 'Run activities', 
-        body: 'Use timeboxed canvases such as Hopes & Fears, Lightning Demos and Opportunity Mapping to explore the space.',
-        gallery: [
-          'https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1200&auto=format&fit=crop',
-          'https://images.unsplash.com/photo-1557804506-669a67965ba0?q=80&w=1200&auto=format&fit=crop'
-        ]
+        markdown: `Use timeboxed canvases such as Hopes & Fears, Lightning Demos and Opportunity Mapping to explore the space.\n\n![Workshop](https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1200&auto=format&fit=crop)`,
       },
       { 
         title: 'Synthesis', 
-        body: 'Cluster insights and converge on priorities. Agree ownership and next steps.',
-        code: 'actions = insights\n  .filter(i => i.priority >= 3)\n  .map(i => `${i.owner}: ${i.nextStep}`)\n  .join("\n")'
+        markdown: `Cluster insights and converge on priorities. Agree ownership and next steps.\n\n\`\`\`txt\nactions = insights\n  .filter(i => i.priority >= 3)\n  .map(i => \"${i.owner}: ${i.nextStep}\")\n  .join(\"\\n\")\n\`\`\``,
       },
     ],
     outputs: 'A concise summary of insights, agreed outcomes, and a prioritised actions list with owners and timelines.',
